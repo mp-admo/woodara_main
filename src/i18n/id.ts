@@ -1,6 +1,7 @@
 export default {
     // Header
 	headerCategories: "Kategori Produk",
+    headerWood: "Kayu",
     headerProjects: "Proyek",
     headerScope: "Lingkup",
     headerProcess: "Proses",

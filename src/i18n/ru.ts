@@ -6,6 +6,7 @@ export default {
 
     // Header
     headerCategories: "Категории",
+    headerWood: "Дерево",
     headerProjects: "Проекты",
     headerScope: "Объём работ",
     headerProcess: "Процесс",

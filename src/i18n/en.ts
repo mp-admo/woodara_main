@@ -1,6 +1,7 @@
 export default {
     // Header
 	headerCategories: "Product categories",
+	headerWood: "Wood",
 	headerProjects: "Projects",
 	headerScope: "Scope",
 	headerProcess: "Process",

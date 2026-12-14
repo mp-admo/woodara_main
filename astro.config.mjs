@@ -10,4 +10,19 @@ export default defineConfig({
             redirectToDefaultLocale: false,
         },
     },
+    vite: {
+        plugins: [
+            {
+                // public/wood/ is a ready-made static site. The hosting opens its index.html
+                // for /wood/ by itself, the dev server does not
+                name: "wood-index-in-dev",
+                configureServer(server) {
+                    server.middlewares.use((req, res, next) => {
+                        req.url = req.url?.replace(/^\/wood\/?(?=$|\?)/, "/wood/index.html");
+                        next();
+                    });
+                },
+            },
+        ],
+    },
 });
