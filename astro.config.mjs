@@ -2,6 +2,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
+    // The one main address of the site: without www (canonical, hreflang and sitemap use it)
+    site: "https://woodara.org",
     i18n: {
         defaultLocale: "en",
         locales: ["en", "id", "ru"],

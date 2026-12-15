@@ -27,7 +27,7 @@ const lang = Astro.params.lang as Language;
 const t = translations[lang];
 ---
 
-<Layout lang={lang} t={t}>
+<Layout title={t.homePageTitle} description={t.homePageDescription} lang={lang} t={t}>
 
     <div class="hero-showcase">
 

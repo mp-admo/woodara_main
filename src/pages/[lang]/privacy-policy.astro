@@ -12,7 +12,7 @@ const lang = Astro.params.lang as Language;
 const t = translations[lang];
 ---
 
-<Layout title={t.privacyPageTitle} lang={lang} t={t}>
+<Layout title={t.privacyPageTitle} description={t.privacyPageDescription} lang={lang} t={t}>
 
         <section id="privacy-policy" class="privacy-policy">
 

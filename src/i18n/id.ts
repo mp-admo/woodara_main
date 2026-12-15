@@ -349,6 +349,7 @@ export default {
     privacyContactAddress: "Alamat: Jalan Mertanadi No. 31, Lingkungan Taman Merthanadi, Desa/Kelurahan Kerobokan Kelod, Kec. Kuta Utara, Kab. Badung, Provinsi Bali, 80363.",
     privacyContactEmail: "Melalui email:",
     privacyPageTitle: "Kebijakan Privasi | Woodara",
+    privacyPageDescription: "Cara Woodara mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat menggunakan woodara.org dan mengirim permintaan proyek.",
 
     // Request received
     requestReceivedTitle: "Permintaan diterima",
@@ -356,4 +357,8 @@ export default {
     requestReceivedText1: "Kami telah menerima detail proyek Anda. Tim kami akan meninjau permintaan Anda dan segera menghubungi Anda dengan langkah selanjutnya.",
     requestReceivedText2: "Kami segera hubungi Anda.",
     requestReceivedPageTitle: "Permintaan diterima | Woodara",
+
+    // Search engines: title and description of the home page
+    homePageTitle: "Woodara | Pengadaan Furnitur & Interior di Bali",
+    homePageDescription: "Woodara menangani pengadaan, tender, kontrol kualitas, dan logistik untuk developer dan hospitality di Bali. Harga pabrik dari 450+ pabrik terverifikasi.",
 }

@@ -4,17 +4,25 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
-import type { Language } from "../i18n";
+import { languageCodes, type Language } from "../i18n";
 
-const { 
+const {
     title = "Woodara",
+    description,
+    noindex = false,
     lang = "en",
     t
 } = Astro.props as {
     title?: string;
+    description?: string;
+    noindex?: boolean;
     lang: Language;
     t: (typeof import("../i18n").translations)["en"];
 };
+
+// Same page in every language: /en/privacy-policy/ -> /privacy-policy/
+const pagePath = Astro.url.pathname.replace(/^\/(en|id|ru)(?=\/|$)/, "") || "/";
+const languageUrl = (code: Language) => new URL(`/${code}${pagePath}`, Astro.site).href;
 ---
 
 <html lang={lang}>
@@ -27,6 +35,14 @@ const {
 		<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
 		<link rel="manifest" href="/favicon/site.webmanifest" />
 		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex, follow" />}
+
+		<link rel="canonical" href={languageUrl(lang)} />
+		{!noindex && languageCodes.map((code) => (
+			<link rel="alternate" hreflang={code} href={languageUrl(code)} />
+		))}
+		{!noindex && <link rel="alternate" hreflang="x-default" href={languageUrl("en")} />}
 
 		<meta name="facebook-domain-verification" content="pbznpufv58q0mkbdw042q5geq1jp0w" />
 

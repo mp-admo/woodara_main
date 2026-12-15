@@ -352,6 +352,7 @@ export default {
     privacyContactAddress: "Адрес: Jalan Mertanadi No. 31, Lingkungan Taman Merthanadi, Desa/Kelurahan Kerobokan Kelod, Kec. Kuta Utara, Kab. Badung, Provinsi Bali, 80363.",
     privacyContactEmail: "По электронной почте:",
     privacyPageTitle: "Политика конфиденциальности | Woodara",
+    privacyPageDescription: "Как Woodara собирает, использует и защищает ваши персональные данные при работе с сайтом woodara.org и отправке заявки на проект.",
 
     // Request received
     requestReceivedTitle: "Заявка получена",
@@ -359,4 +360,8 @@ export default {
     requestReceivedText1: "Мы получили данные о вашем проекте. Наша команда изучит заявку и в ближайшее время свяжется с вами, чтобы обсудить дальнейшие шаги.",
     requestReceivedText2: "Скоро свяжемся с вами.",
     requestReceivedPageTitle: "Заявка получена | Woodara",
+
+    // Поисковые системы: заголовок и описание главной страницы
+    homePageTitle: "Woodara | Закупка мебели и интерьера на Бали",
+    homePageDescription: "Woodara берёт на себя фабрики, тендеры, контроль качества и логистику для девелоперов и отелей на Бали. Заводские цены из 450+ проверенных фабрик.",
 };
