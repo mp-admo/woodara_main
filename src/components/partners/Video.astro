@@ -1,14 +1,18 @@
 ---
-// Short clip: loads only on demand (poster first) and plays on hover on desktop.
+// Short vertical clip: loads only on demand (poster first), plays only with the player controls.
 const { src, poster, label } = Astro.props as {
     src: string;
     poster: string;
     label: string;
 };
+
+// Blurred and darkened copy of the poster, shown in the side bars in fullscreen
+const backdrop = poster.replace("-poster.webp", "-bg.webp");
 ---
 
 <video
     class="partner-video"
+    style={`--partner-video-backdrop: url(${backdrop})`}
     src={src}
     poster={poster}
     aria-label={label}
@@ -27,18 +31,84 @@ const { src, poster, label } = Astro.props as {
         aspect-ratio: 9 / 16;
         object-fit: cover;
         background-color: #151516;
+        cursor: default;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        .partner-video {
+            cursor: pointer;
+        }
+
+    }
+
+    /* Fullscreen: show the whole vertical video, the free sides are a dark blurred backdrop */
+    .partner-video:fullscreen {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: contain;
+        background: var(--partner-video-backdrop) center / cover no-repeat #000;
+    }
+
+    .partner-video:-webkit-full-screen {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: contain;
+        background: var(--partner-video-backdrop) center / cover no-repeat #000;
     }
 
 </style>
 
 <script>
-    document.querySelectorAll<HTMLVideoElement>(".partner-video").forEach((video) => {
-        video.addEventListener("mouseenter", () => {
-            video.play().catch(() => {});
-        });
+    // Height of the browser's own control bar: clicks on it keep working as usual
+    const CONTROLS_HEIGHT = 64;
 
-        video.addEventListener("mouseleave", () => {
-            video.pause();
+    const videos = document.querySelectorAll<HTMLVideoElement>(".partner-video");
+
+    // Only one video plays at a time: starting one pauses the others
+    videos.forEach((video) => {
+        video.addEventListener("play", () => {
+            videos.forEach((other) => {
+                if (other !== video && !other.paused) {
+                    other.pause();
+                }
+            });
         });
+    });
+
+    // One click on the picture plays the video, the next click pauses it.
+    // Mouse only: on touch screens the player has its own tap handling, a second one would toggle twice
+    const isMouseDevice = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    videos.forEach((video) => {
+        video.addEventListener(
+            "click",
+            (event) => {
+                const pointerType = (event as PointerEvent).pointerType;
+
+                if (!isMouseDevice.matches || (pointerType && pointerType !== "mouse")) {
+                    return;
+                }
+
+                const { bottom } = video.getBoundingClientRect();
+
+                if (bottom - event.clientY <= CONTROLS_HEIGHT) {
+                    return;
+                }
+
+                // Capture phase: stop the browser's own click handling so it does not toggle twice
+                event.stopPropagation();
+                event.preventDefault();
+
+                if (video.paused) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            },
+            true
+        );
     });
 </script>
