@@ -1,7 +1,14 @@
+import en from "./en";
+
+// Indonesian translation. Any key missing here falls back to the English text.
 export default {
+    ...en,
+
     // Header
 	headerCategories: "Kategori Produk",
     headerWood: "Kayu",
+    headerJoin: "Desainer & Kontraktor",
+    headerFactory: "Pabrik",
     headerProjects: "Proyek",
     headerScope: "Lingkup",
     headerProcess: "Proses",

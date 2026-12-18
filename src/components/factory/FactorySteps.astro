@@ -1,0 +1,146 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const steps = [
+    { title: t.factoryHow1Title, text: t.factoryHow1Text },
+    { title: t.factoryHow2Title, text: t.factoryHow2Text },
+    { title: t.factoryHow3Title, text: t.factoryHow3Text },
+    { title: t.factoryHow4Title, text: t.factoryHow4Text },
+    { title: t.factoryHow5Title, text: t.factoryHow5Text },
+    { title: t.factoryHow6Title, text: t.factoryHow6Text },
+];
+---
+
+<section class="factory-steps" id="how">
+
+    <div class="container">
+
+        <Eyebrow number="04" dark>{t.factoryHowEyebrow}</Eyebrow>
+
+        <h2 class="factory-steps__title">
+            {t.factoryHowTitle}
+        </h2>
+
+        <p class="factory-steps__subtitle">
+            {t.factoryHowText}
+        </p>
+
+        <div class="factory-steps__list">
+
+            {steps.map((step, index) => (
+                <article class="factory-steps__item">
+
+                    <span class="factory-steps__number">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <h3 class="factory-steps__item-title">
+                        {step.title}
+                    </h3>
+
+                    <p class="factory-steps__text">
+                        {step.text}
+                    </p>
+
+                </article>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-steps {
+        background-color: #111111;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #E3E3E3;
+    }
+
+    .factory-steps .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-steps__title {
+        color: #fff;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-steps__subtitle {
+        margin-top: 2rem;
+        color: #E3E3E3;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-steps__list {
+        margin-top: 6rem;
+    }
+
+    .factory-steps__item {
+        display: grid;
+        grid-template-columns: 8rem 24rem 1fr;
+        gap: 2.4rem;
+        padding: 2.2rem 0;
+        border-top: 0.05rem solid #E3E3E3;
+    }
+
+    .factory-steps__number {
+        padding-top: 0.4rem;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        color: var(--color-accent);
+    }
+
+    .factory-steps__item-title {
+        color: #fff;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .factory-steps__text {
+        max-width: 64rem;
+        color: #E3E3E3;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-steps {
+            padding: 6rem 0;
+        }
+
+        .factory-steps__title {
+            font-size: 3.2rem;
+        }
+
+        .factory-steps__list {
+            margin-top: 4rem;
+        }
+
+        .factory-steps__item {
+            grid-template-columns: 4.8rem 1fr;
+            gap: 0.8rem 1.2rem;
+        }
+
+        .factory-steps__text {
+            grid-column: 2;
+        }
+
+    }
+
+</style>

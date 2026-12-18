@@ -1,0 +1,174 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const items = [
+    { title: t.factoryProgram1Title, text: t.factoryProgram1Text },
+    { title: t.factoryProgram2Title, text: t.factoryProgram2Text },
+    { title: t.factoryProgram3Title, text: t.factoryProgram3Text },
+];
+---
+
+<section class="factory-program">
+
+    <div class="container factory-program__grid">
+
+        <div>
+
+            <Eyebrow number="01">{t.factoryProgramEyebrow}</Eyebrow>
+
+            <h2 class="factory-program__title">
+                {t.factoryProgramTitle}
+            </h2>
+
+            <p class="factory-program__text">
+                {t.factoryProgramText}
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 class="factory-program__list-title">
+                {t.factoryProgramListTitle}
+            </h3>
+
+            <div class="factory-program__list">
+
+                {items.map((item, index) => (
+                    <article class="factory-program__item">
+
+                        <span class="factory-program__number">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <div>
+
+                            <h4 class="factory-program__item-title">
+                                {item.title}
+                            </h4>
+
+                            <p class="factory-program__item-text">
+                                {item.text}
+                            </p>
+
+                        </div>
+
+                    </article>
+                ))}
+
+            </div>
+
+            <p class="factory-program__note">
+                {t.factoryProgramNote}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-program {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-program .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-program__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: start;
+    }
+
+    .factory-program__title {
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-program__text {
+        margin-top: 2.4rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-program__list-title {
+        margin-bottom: 2.4rem;
+        color: #151516;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .factory-program__list {
+        border-top: 0.05rem solid #888888;
+    }
+
+    .factory-program__item {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        gap: 1.2rem;
+        padding: 2rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-program__number {
+        padding-top: 0.4rem;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        color: var(--color-accent);
+    }
+
+    .factory-program__item-title {
+        margin-bottom: 0.6rem;
+        color: #151516;
+        font-family: var(--font-heading);
+        font-weight: 300;
+    }
+
+    .factory-program__item-text,
+    .factory-program__note {
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-program__note {
+        margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-program {
+            padding: 6rem 0;
+        }
+
+        .factory-program__grid {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .factory-program__title {
+            font-size: 3.2rem;
+        }
+
+    }
+
+</style>

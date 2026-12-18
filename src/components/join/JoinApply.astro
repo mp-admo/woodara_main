@@ -1,0 +1,158 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+import Button from "../partners/Button.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const roles = [
+    t.joinApplyRole1,
+    t.joinApplyRole2,
+    t.joinApplyRole3,
+    t.joinApplyRole4,
+    t.joinApplyRole5,
+    t.joinApplyRole6,
+];
+
+const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe4kEkeHfVB9axlmuZBbKAYBgSprVKKhdkdVFEdzekfyDvhwg/viewform";
+---
+
+<section class="join-apply" id="apply">
+
+    <div class="container">
+
+        <Eyebrow number="04" dark>{t.joinApplyEyebrow}</Eyebrow>
+
+        <h2 class="join-apply__title">
+            {t.joinApplyTitle}
+        </h2>
+
+        <div class="join-apply__form">
+
+            <label class="join-apply__field">
+                {t.joinApplyName}
+                <input type="text">
+            </label>
+
+            <label class="join-apply__field">
+                {t.joinApplyWhatsapp}
+                <input type="tel">
+            </label>
+
+            <label class="join-apply__field">
+                {t.joinApplyEmail}
+                <input type="email">
+            </label>
+
+            <label class="join-apply__field">
+                {t.joinApplyRole}
+                <select>
+                    {roles.map((role) => (
+                        <option>{role}</option>
+                    ))}
+                </select>
+            </label>
+
+            <label class="join-apply__field">
+                {t.joinApplyCompany}
+                <textarea rows="3"></textarea>
+            </label>
+
+            <label class="join-apply__field">
+                {t.joinApplyExperience}
+                <textarea rows="3"></textarea>
+            </label>
+
+            <div>
+                <Button href={formUrl} variant="light" external>
+                    {t.joinApplyButton}
+                </Button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .join-apply {
+        background-color: #111111;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #E3E3E3;
+    }
+
+    .join-apply .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .join-apply__title {
+        max-width: 80rem;
+        color: #fff;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .join-apply__form {
+        display: flex;
+        flex-direction: column;
+        gap: 2.2rem;
+        max-width: 72rem;
+        margin-top: 4.8rem;
+    }
+
+    .join-apply__field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        color: #E3E3E3;
+        font-size: 1.6rem;
+    }
+
+    .join-apply__field input,
+    .join-apply__field select,
+    .join-apply__field textarea {
+        padding: 1.2rem 0;
+        border: none;
+        border-bottom: 0.1rem solid #E3E3E3;
+        border-radius: 0;
+        background: transparent;
+        color: #fff;
+        color-scheme: dark;
+        font-family: var(--font-text);
+        font-size: 1.6rem;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .join-apply__field option {
+        background-color: #111111;
+        color: #fff;
+    }
+
+    .join-apply__field input:focus,
+    .join-apply__field select:focus,
+    .join-apply__field textarea:focus {
+        border-bottom-color: var(--color-accent);
+    }
+
+    @media (max-width: 768px) {
+
+        .join-apply {
+            padding: 6rem 0;
+        }
+
+        .join-apply__title {
+            font-size: 3.2rem;
+        }
+
+    }
+
+</style>

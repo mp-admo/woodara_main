@@ -1,0 +1,161 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+
+const { number, eyebrow, title, items } = Astro.props as {
+    number: string;
+    eyebrow: string;
+    title: string;
+    items: { question: string; answer: string }[];
+};
+---
+
+<section class="partner-faq">
+
+    <div class="container partner-faq__grid">
+
+        <div class="partner-faq__head">
+
+            <Eyebrow number={number}>{eyebrow}</Eyebrow>
+
+            <h2 class="partner-faq__title">
+                {title}
+            </h2>
+
+        </div>
+
+        <div class="partner-faq__list">
+
+            {items.map((item) => (
+                <details class="partner-faq__item">
+
+                    <summary class="partner-faq__question">
+                        <h4>{item.question}</h4>
+                        <span class="partner-faq__icon"></span>
+                    </summary>
+
+                    <p class="partner-faq__answer">
+                        {item.answer}
+                    </p>
+
+                </details>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .partner-faq {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .partner-faq .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .partner-faq__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: start;
+    }
+
+    .partner-faq__title {
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .partner-faq__item {
+        border-top: 0.05rem solid #888888;
+        padding: 3rem 0;
+    }
+
+    .partner-faq__item:last-child {
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .partner-faq__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .partner-faq__question::-webkit-details-marker {
+        display: none;
+    }
+
+    .partner-faq__question h4 {
+        color: #151516;
+        font-family: var(--font-heading);
+        font-size: 2.2rem;
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+    }
+
+    .partner-faq__icon {
+        flex-shrink: 0;
+        color: var(--color-accent);
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        line-height: 1;
+    }
+
+    .partner-faq__icon::before {
+        content: "+";
+    }
+
+    .partner-faq__item[open] .partner-faq__icon::before {
+        content: "-";
+    }
+
+    .partner-faq__answer {
+        max-width: 64rem;
+        padding-top: 2rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .partner-faq {
+            padding: 6rem 0;
+        }
+
+        .partner-faq__grid {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .partner-faq__title {
+            font-size: 3.2rem;
+        }
+
+        .partner-faq__item {
+            padding: 2.4rem 0;
+        }
+
+        .partner-faq__question h4 {
+            font-size: 1.8rem;
+        }
+
+        .partner-faq__answer {
+            padding-top: 1.2rem;
+            font-size: 1.4rem;
+        }
+
+    }
+
+</style>

@@ -1,0 +1,143 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const checks = [
+    t.factoryFit1,
+    t.factoryFit2,
+    t.factoryFit3,
+    t.factoryFit4,
+    t.factoryFit5,
+];
+---
+
+<section class="factory-fit" id="fit">
+
+    <div class="container factory-fit__grid">
+
+        <div>
+
+            <Eyebrow number="06">{t.factoryFitEyebrow}</Eyebrow>
+
+            <h2 class="factory-fit__title">
+                {t.factoryFitTitle}
+            </h2>
+
+            <p class="factory-fit__text">
+                {t.factoryFitText}
+            </p>
+
+        </div>
+
+        <div>
+
+            <ul class="factory-fit__list">
+
+                {checks.map((check) => (
+                    <li class="factory-fit__item">
+                        {check}
+                    </li>
+                ))}
+
+            </ul>
+
+            <p class="factory-fit__text">
+                {t.factoryFitNote}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-fit {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-fit .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-fit__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: start;
+    }
+
+    .factory-fit__title {
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-fit__text {
+        margin-top: 2.4rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-fit__list {
+        margin-bottom: 2.4rem;
+        padding: 0;
+        list-style: none;
+        border-top: 0.05rem solid #888888;
+    }
+
+    .factory-fit__list + .factory-fit__text {
+        margin-top: 0;
+    }
+
+    .factory-fit__item {
+        position: relative;
+        padding: 1.6rem 0 1.6rem 3.6rem;
+        border-bottom: 0.05rem solid #888888;
+        color: #151516;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-fit__item::before {
+        content: "";
+        position: absolute;
+        left: 0.4rem;
+        top: 1.9rem;
+        width: 1.2rem;
+        height: 0.7rem;
+        border-left: 0.2rem solid var(--color-accent);
+        border-bottom: 0.2rem solid var(--color-accent);
+        transform: rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-fit {
+            padding: 6rem 0;
+        }
+
+        .factory-fit__grid {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .factory-fit__title {
+            font-size: 3.2rem;
+        }
+
+    }
+
+</style>

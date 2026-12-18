@@ -1,0 +1,143 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const rows = [
+    { area: t.factoryAssess1Area, question: t.factoryAssess1Question, review: t.factoryAssess1Review },
+    { area: t.factoryAssess2Area, question: t.factoryAssess2Question, review: t.factoryAssess2Review },
+    { area: t.factoryAssess3Area, question: t.factoryAssess3Question, review: t.factoryAssess3Review },
+    { area: t.factoryAssess4Area, question: t.factoryAssess4Question, review: t.factoryAssess4Review },
+    { area: t.factoryAssess5Area, question: t.factoryAssess5Question, review: t.factoryAssess5Review },
+];
+---
+
+<section class="factory-assess">
+
+    <div class="container">
+
+        <Eyebrow number="07">{t.factoryAssessEyebrow}</Eyebrow>
+
+        <h2 class="factory-assess__title">
+            {t.factoryAssessTitle}
+        </h2>
+
+        <p class="factory-assess__text">
+            {t.factoryAssessText}
+        </p>
+
+        <div class="factory-assess__table">
+
+            <div class="factory-assess__row factory-assess__row--head">
+                <span>{t.factoryAssessHeadArea}</span>
+                <span>{t.factoryAssessHeadQuestion}</span>
+                <span>{t.factoryAssessHeadReview}</span>
+            </div>
+
+            {rows.map((row) => (
+                <div class="factory-assess__row">
+                    <h3>{row.area}</h3>
+                    <p>{row.question}</p>
+                    <p>{row.review}</p>
+                </div>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-assess {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-assess .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-assess__title {
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-assess__text {
+        max-width: 64rem;
+        margin-top: 2rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-assess__table {
+        margin-top: 6rem;
+        border-top: 0.05rem solid #888888;
+    }
+
+    .factory-assess__row {
+        display: grid;
+        grid-template-columns: 22rem 28rem 1fr;
+        gap: 2.4rem;
+        padding: 2rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-assess__row h3 {
+        color: #151516;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .factory-assess__row p {
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-assess__row--head {
+        padding: 1.4rem 0;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-assess {
+            padding: 6rem 0;
+        }
+
+        .factory-assess__title {
+            font-size: 3.2rem;
+        }
+
+        .factory-assess__table {
+            margin-top: 4rem;
+        }
+
+        .factory-assess__row {
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+        }
+
+        .factory-assess__row--head {
+            display: none;
+        }
+
+    }
+
+</style>

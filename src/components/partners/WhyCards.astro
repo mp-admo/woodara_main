@@ -1,0 +1,134 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+
+const { number, eyebrow, title, items } = Astro.props as {
+    number: string;
+    eyebrow: string;
+    title: string;
+    items: { title: string; text: string }[];
+};
+---
+
+<section class="why-cards">
+
+    <div class="container">
+
+        <Eyebrow number={number}>{eyebrow}</Eyebrow>
+
+        <h2 class="why-cards__title">
+            {title}
+        </h2>
+
+        <div class="why-cards__grid">
+
+            {items.map((item, index) => (
+                <article class="why-cards__item">
+
+                    <span class="why-cards__number">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <h3 class="why-cards__item-title">
+                        {item.title}
+                    </h3>
+
+                    <p class="why-cards__text">
+                        {item.text}
+                    </p>
+
+                </article>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .why-cards {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .why-cards .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .why-cards__title {
+        max-width: 80rem;
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .why-cards__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 6rem;
+        border-top: 0.05rem solid #888888;
+    }
+
+    .why-cards__item {
+        padding: 3rem 3rem 0 0;
+    }
+
+    .why-cards__number {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        color: var(--color-accent);
+    }
+
+    .why-cards__item-title {
+        margin: 1.4rem 0;
+        color: #151516;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .why-cards__text {
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 1024px) {
+
+        .why-cards__grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .why-cards {
+            padding: 6rem 0;
+        }
+
+        .why-cards__title {
+            font-size: 3.2rem;
+        }
+
+        .why-cards__grid {
+            grid-template-columns: 1fr;
+            margin-top: 4rem;
+        }
+
+        .why-cards__item {
+            padding: 2.4rem 0;
+            border-bottom: 0.05rem solid #888888;
+        }
+
+        .why-cards__item:last-child {
+            border-bottom: none;
+        }
+
+    }
+
+</style>

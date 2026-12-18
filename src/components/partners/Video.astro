@@ -1,0 +1,44 @@
+---
+// Short clip: loads only on demand (poster first) and plays on hover on desktop.
+const { src, poster, label } = Astro.props as {
+    src: string;
+    poster: string;
+    label: string;
+};
+---
+
+<video
+    class="partner-video"
+    src={src}
+    poster={poster}
+    aria-label={label}
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+></video>
+
+<style>
+
+    .partner-video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+        background-color: #151516;
+    }
+
+</style>
+
+<script>
+    document.querySelectorAll<HTMLVideoElement>(".partner-video").forEach((video) => {
+        video.addEventListener("mouseenter", () => {
+            video.play().catch(() => {});
+        });
+
+        video.addEventListener("mouseleave", () => {
+            video.pause();
+        });
+    });
+</script>

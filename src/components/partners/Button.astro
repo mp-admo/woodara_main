@@ -1,0 +1,73 @@
+---
+// Button in the site style (same as the hero buttons).
+// primary: dark, secondary: outline, light / light-outline: for dark sections.
+const { href, variant = "primary", external = false } = Astro.props as {
+    href: string;
+    variant?: "primary" | "secondary" | "light" | "light-outline";
+    external?: boolean;
+};
+---
+
+<a
+    href={href}
+    class:list={["button", `button--${variant}`]}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+>
+    <slot />
+</a>
+
+<style>
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        padding: 1.5rem 2.7rem;
+        font-weight: 400;
+        border: 0.1rem solid #888888;
+        background-color: #151516;
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+
+        transition: 0.3s ease;
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+    }
+
+    .button--secondary {
+        background-color: transparent;
+        color: #151516;
+    }
+
+    .button--light {
+        background-color: #fff;
+        color: #151516;
+        border-color: #fff;
+    }
+
+    .button--light-outline {
+        background-color: transparent;
+        color: #fff;
+    }
+
+    @media (max-width: 768px) {
+
+        .button {
+            width: 100%;
+            white-space: nowrap;
+        }
+
+        .button:hover {
+            transform: none;
+        }
+
+    }
+
+</style>

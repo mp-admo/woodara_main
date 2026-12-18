@@ -1,0 +1,125 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const steps = [
+    { title: t.joinHow1Title, text: t.joinHow1Text },
+    { title: t.joinHow2Title, text: t.joinHow2Text },
+    { title: t.joinHow3Title, text: t.joinHow3Text },
+];
+---
+
+<section class="join-how">
+
+    <div class="container">
+
+        <Eyebrow number="02">{t.joinHowEyebrow}</Eyebrow>
+
+        <h2 class="join-how__title">
+            {t.joinHowTitle}
+        </h2>
+
+        <div class="join-how__grid">
+
+            {steps.map((step, index) => (
+                <article class="join-how__item">
+
+                    <span class="join-how__number">
+                        {index + 1}
+                    </span>
+
+                    <h3 class="join-how__item-title">
+                        {step.title}
+                    </h3>
+
+                    <p class="join-how__text">
+                        {step.text}
+                    </p>
+
+                </article>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .join-how {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .join-how .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .join-how__title {
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .join-how__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3.2rem;
+        margin-top: 6rem;
+    }
+
+    .join-how__item {
+        padding-top: 2.4rem;
+        border-top: 0.1rem solid #151516;
+    }
+
+    .join-how__number {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 4.8rem;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--color-accent);
+    }
+
+    .join-how__item-title {
+        margin: 1rem 0;
+        color: #151516;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .join-how__text {
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .join-how {
+            padding: 6rem 0;
+        }
+
+        .join-how__title {
+            font-size: 3.2rem;
+        }
+
+        .join-how__grid {
+            grid-template-columns: 1fr;
+            margin-top: 4rem;
+        }
+
+    }
+
+</style>

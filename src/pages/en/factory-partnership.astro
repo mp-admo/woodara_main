@@ -1,0 +1,60 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import FactoryHero from "../../components/factory/FactoryHero.astro";
+import FactoryProgram from "../../components/factory/FactoryProgram.astro";
+import FactoryVideos from "../../components/factory/FactoryVideos.astro";
+import WhyCards from "../../components/partners/WhyCards.astro";
+import FactorySteps from "../../components/factory/FactorySteps.astro";
+import FactoryFloor from "../../components/factory/FactoryFloor.astro";
+import FactoryFit from "../../components/factory/FactoryFit.astro";
+import FactoryAssess from "../../components/factory/FactoryAssess.astro";
+import PartnerFaq from "../../components/partners/Faq.astro";
+import FactoryRegister from "../../components/factory/FactoryRegister.astro";
+import FactoryForm from "../../components/factory/FactoryForm.astro";
+
+import { translations } from "../../i18n";
+
+// English only for now: no /id/ and /ru/ versions of this page yet
+const lang = "en";
+const t = translations[lang];
+
+const whyItems = [
+    { title: t.factoryWhy1Title, text: t.factoryWhy1Text },
+    { title: t.factoryWhy2Title, text: t.factoryWhy2Text },
+    { title: t.factoryWhy3Title, text: t.factoryWhy3Text },
+    { title: t.factoryWhy4Title, text: t.factoryWhy4Text },
+];
+
+const faqItems = [
+    { question: t.factoryFaqQuestion1, answer: t.factoryFaqAnswer1 },
+    { question: t.factoryFaqQuestion2, answer: t.factoryFaqAnswer2 },
+    { question: t.factoryFaqQuestion3, answer: t.factoryFaqAnswer3 },
+    { question: t.factoryFaqQuestion4, answer: t.factoryFaqAnswer4 },
+];
+---
+
+<Layout title="Factory Partnership Program | Woodara" englishOnly lang={lang} t={t}>
+
+    <FactoryHero lang={lang} t={t} />
+
+    <FactoryProgram lang={lang} t={t} />
+
+    <FactoryVideos lang={lang} t={t} />
+
+    <WhyCards number="03" eyebrow={t.factoryWhyEyebrow} title={t.factoryWhyTitle} items={whyItems} />
+
+    <FactorySteps lang={lang} t={t} />
+
+    <FactoryFloor lang={lang} t={t} />
+
+    <FactoryFit lang={lang} t={t} />
+
+    <FactoryAssess lang={lang} t={t} />
+
+    <PartnerFaq number="08" eyebrow={t.factoryFaqEyebrow} title={t.factoryFaqTitle} items={faqItems} />
+
+    <FactoryRegister lang={lang} t={t} />
+
+    <FactoryForm lang={lang} t={t} />
+
+</Layout>

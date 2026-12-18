@@ -1,0 +1,174 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+import Button from "../partners/Button.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+// position: which part of the tall photo stays visible in the 3:4 crop
+const photos = [
+    { file: "showroom-floor", caption: t.joinShowroom1, position: "center 78%" },
+    { file: "showroom-material-library", caption: t.joinShowroom2, position: "center 50%" },
+    { file: "showroom-lounge", caption: t.joinShowroom3, position: "center 60%" },
+    { file: "showroom-fixtures", caption: t.joinShowroom4, position: "center 40%" },
+    { file: "showroom-joinery", caption: t.joinShowroom5, position: "center 70%" },
+];
+
+const bookingUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Woodara+Showroom+Appointment&add=woodaraorchardio@gmail.com";
+---
+
+<section class="join-showroom">
+
+    <div class="container">
+
+        <Eyebrow number="03">{t.joinShowroomEyebrow}</Eyebrow>
+
+        <h2 class="join-showroom__title">
+            {t.joinShowroomTitle}
+        </h2>
+
+        <p class="join-showroom__text">
+            {t.joinShowroomText}
+        </p>
+
+        <div class="join-showroom__grid">
+
+            {photos.map((photo, index) => (
+                <figure class="join-showroom__item">
+
+                    <img
+                        src={`/join/${photo.file}.webp`}
+                        alt={photo.caption}
+                        style={`object-position: ${photo.position}`}
+                        width="640"
+                        height="1138"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                        {photo.caption}
+                    </figcaption>
+
+                </figure>
+            ))}
+
+        </div>
+
+        <p class="join-showroom__date">
+            {t.joinShowroomDate}
+        </p>
+
+        <Button href={bookingUrl} external>
+            {t.bookShowroomButton}
+        </Button>
+
+    </div>
+
+</section>
+
+<style>
+
+    .join-showroom {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .join-showroom .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .join-showroom__title {
+        max-width: 80rem;
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .join-showroom__text {
+        max-width: 56rem;
+        margin-top: 2.4rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .join-showroom__grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.4rem;
+        margin-top: 6rem;
+    }
+
+    .join-showroom__item {
+        margin: 0;
+    }
+
+    .join-showroom__item img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+    }
+
+    .join-showroom__item figcaption {
+        margin-top: 1.4rem;
+        padding-top: 1.4rem;
+        border-top: 0.05rem solid #888888;
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        color: #151516;
+    }
+
+    .join-showroom__item figcaption span {
+        margin-right: 0.8rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--color-accent);
+    }
+
+    .join-showroom__date {
+        margin: 6rem 0 2rem;
+        color: #58585A;
+        font-size: 1.6rem;
+    }
+
+    @media (max-width: 1024px) {
+
+        .join-showroom__grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .join-showroom {
+            padding: 6rem 0;
+        }
+
+        .join-showroom__title {
+            font-size: 3.2rem;
+        }
+
+        .join-showroom__grid {
+            grid-template-columns: 1fr 1fr;
+            margin-top: 4rem;
+        }
+
+        .join-showroom__date {
+            margin-top: 4rem;
+        }
+
+    }
+
+</style>

@@ -1,0 +1,160 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+import Video from "../partners/Video.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const videos = [
+    { file: "moisture-control", title: t.factoryVideo1Title, text: t.factoryVideo1Text },
+    { file: "drying-wood", title: t.factoryVideo2Title, text: t.factoryVideo2Text },
+    { file: "factory-audit", title: t.factoryVideo3Title, text: t.factoryVideo3Text },
+];
+---
+
+<section class="factory-videos" id="videos">
+
+    <div class="container">
+
+        <Eyebrow number="02">{t.factoryVideosEyebrow}</Eyebrow>
+
+        <h2 class="factory-videos__title">
+            {t.factoryVideosTitle}
+        </h2>
+
+        <img
+            class="factory-videos__photo"
+            src="/factory/partner-workshop.webp"
+            alt={t.factoryVideosPhotoAlt}
+            width="1600"
+            height="1066"
+            loading="lazy"
+        >
+
+        <div class="factory-videos__grid">
+
+            {videos.map((video, index) => (
+                <figure class="factory-videos__item">
+
+                    <Video
+                        src={`/factory/${video.file}.mp4`}
+                        poster={`/factory/${video.file}-poster.webp`}
+                        label={video.title}
+                    />
+
+                    <figcaption>
+
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+
+                        <h3>{video.title}</h3>
+
+                        <p>{video.text}</p>
+
+                    </figcaption>
+
+                </figure>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-videos {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-videos .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-videos__title {
+        max-width: 80rem;
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-videos__photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: 50% 45%;
+        margin-top: 6rem;
+    }
+
+    .factory-videos__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.4rem;
+        margin-top: 6rem;
+    }
+
+    .factory-videos__item {
+        margin: 0;
+    }
+
+    .factory-videos__item figcaption {
+        margin-top: 1.4rem;
+        padding-top: 1.4rem;
+        border-top: 0.05rem solid #888888;
+    }
+
+    .factory-videos__item figcaption span {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--color-accent);
+    }
+
+    .factory-videos__item figcaption h3 {
+        margin: 0.4rem 0;
+        color: #151516;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .factory-videos__item figcaption p {
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-videos {
+            padding: 6rem 0;
+        }
+
+        .factory-videos__title {
+            font-size: 3.2rem;
+        }
+
+        .factory-videos__photo,
+        .factory-videos__grid {
+            margin-top: 4rem;
+        }
+
+        .factory-videos__grid {
+            grid-template-columns: 1fr;
+            max-width: 34rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    }
+
+</style>

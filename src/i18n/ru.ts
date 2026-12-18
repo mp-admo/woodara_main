@@ -7,6 +7,8 @@ export default {
     // Header
     headerCategories: "Категории",
     headerWood: "Дерево",
+    headerJoin: "Дизайнерам и подрядчикам",
+    headerFactory: "Фабрикам",
     headerProjects: "Проекты",
     headerScope: "Объём работ",
     headerProcess: "Процесс",

@@ -1,0 +1,47 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import JoinHero from "../../components/join/JoinHero.astro";
+import WhyCards from "../../components/partners/WhyCards.astro";
+import JoinHow from "../../components/join/JoinHow.astro";
+import JoinRender from "../../components/join/JoinRender.astro";
+import JoinShowroom from "../../components/join/JoinShowroom.astro";
+import JoinApply from "../../components/join/JoinApply.astro";
+import PartnerFaq from "../../components/partners/Faq.astro";
+
+import { translations } from "../../i18n";
+
+// English only for now: no /id/ and /ru/ versions of this page yet
+const lang = "en";
+const t = translations[lang];
+
+const whyItems = [
+    { title: t.joinWhy1Title, text: t.joinWhy1Text },
+    { title: t.joinWhy2Title, text: t.joinWhy2Text },
+    { title: t.joinWhy3Title, text: t.joinWhy3Text },
+    { title: t.joinWhy4Title, text: t.joinWhy4Text },
+];
+
+const faqItems = [
+    { question: t.joinFaqQuestion1, answer: t.joinFaqAnswer1 },
+    { question: t.joinFaqQuestion2, answer: t.joinFaqAnswer2 },
+    { question: t.joinFaqQuestion3, answer: t.joinFaqAnswer3 },
+];
+---
+
+<Layout title="Join Woodara Network | Woodara" englishOnly lang={lang} t={t}>
+
+    <JoinHero lang={lang} t={t} />
+
+    <WhyCards number="01" eyebrow={t.joinWhyEyebrow} title={t.joinWhyTitle} items={whyItems} />
+
+    <JoinHow lang={lang} t={t} />
+
+    <JoinRender lang={lang} t={t} />
+
+    <JoinShowroom lang={lang} t={t} />
+
+    <JoinApply lang={lang} t={t} />
+
+    <PartnerFaq number="05" eyebrow={t.joinFaqEyebrow} title={t.joinFaqTitle} items={faqItems} />
+
+</Layout>

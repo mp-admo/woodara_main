@@ -1,0 +1,205 @@
+---
+import Eyebrow from "../partners/Eyebrow.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+// Question groups A–G; the questions are numbered through all groups
+const groups = [
+    { letter: "A", title: t.factoryFormATitle, why: t.factoryFormAWhy, questions: [t.factoryFormA1, t.factoryFormA2, t.factoryFormA3, t.factoryFormA4, t.factoryFormA5] },
+    { letter: "B", title: t.factoryFormBTitle, why: t.factoryFormBWhy, questions: [t.factoryFormB1, t.factoryFormB2, t.factoryFormB3] },
+    { letter: "C", title: t.factoryFormCTitle, why: t.factoryFormCWhy, questions: [t.factoryFormC1, t.factoryFormC2] },
+    { letter: "D", title: t.factoryFormDTitle, why: t.factoryFormDWhy, questions: [t.factoryFormD1, t.factoryFormD2, t.factoryFormD3, t.factoryFormD4, t.factoryFormD5] },
+    { letter: "E", title: t.factoryFormETitle, why: t.factoryFormEWhy, questions: [t.factoryFormE1, t.factoryFormE2] },
+    { letter: "F", title: t.factoryFormFTitle, why: t.factoryFormFWhy, questions: [t.factoryFormF1, t.factoryFormF2] },
+    { letter: "G", title: t.factoryFormGTitle, why: t.factoryFormGWhy, questions: [t.factoryFormG1] },
+];
+
+let counter = 1;
+
+const numbered = groups.map((group) => {
+    const start = counter;
+    counter += group.questions.length;
+
+    return { ...group, start };
+});
+---
+
+<section class="factory-form" id="questions">
+
+    <div class="container">
+
+        <Eyebrow number="10">{t.factoryFormEyebrow}</Eyebrow>
+
+        <h2 class="factory-form__title">
+            {t.factoryFormTitle}
+        </h2>
+
+        <div class="factory-form__list">
+
+            {numbered.map((group, index) => (
+                <details class="factory-form__item" open={index === 0}>
+
+                    <summary class="factory-form__question">
+                        <h4>{group.letter}. {group.title}</h4>
+                        <span class="factory-form__icon"></span>
+                    </summary>
+
+                    <div class="factory-form__answer">
+
+                        <p class="factory-form__why">
+                            {t.factoryFormWhy} {group.why}
+                        </p>
+
+                        <ol start={group.start}>
+                            {group.questions.map((question) => (
+                                <li>{question}</li>
+                            ))}
+                        </ol>
+
+                    </div>
+
+                </details>
+            ))}
+
+        </div>
+
+        <p class="factory-form__declaration">
+            {t.factoryFormDeclaration}
+        </p>
+
+    </div>
+
+</section>
+
+<style>
+
+    .factory-form {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-form .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .factory-form__title {
+        max-width: 82rem;
+        color: #151516;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .factory-form__list {
+        margin-top: 6rem;
+    }
+
+    .factory-form__item {
+        border-top: 0.05rem solid #888888;
+        padding: 3rem 0;
+    }
+
+    .factory-form__item:last-child {
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .factory-form__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .factory-form__question::-webkit-details-marker {
+        display: none;
+    }
+
+    .factory-form__question h4 {
+        color: #151516;
+        font-family: var(--font-heading);
+        font-size: 2.2rem;
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+    }
+
+    .factory-form__icon {
+        flex-shrink: 0;
+        color: var(--color-accent);
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        line-height: 1;
+    }
+
+    .factory-form__icon::before {
+        content: "+";
+    }
+
+    .factory-form__item[open] .factory-form__icon::before {
+        content: "-";
+    }
+
+    .factory-form__answer {
+        max-width: 64rem;
+        padding-top: 2rem;
+        color: #151516;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .factory-form__why {
+        color: #58585A;
+        font-style: italic;
+    }
+
+    .factory-form__answer ol {
+        margin: 1.2rem 0 0;
+        padding-left: 2.8rem;
+    }
+
+    .factory-form__answer li {
+        padding: 0.3rem 0;
+    }
+
+    .factory-form__declaration {
+        max-width: 64rem;
+        margin-top: 1.4rem;
+        color: #58585A;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .factory-form {
+            padding: 6rem 0;
+        }
+
+        .factory-form__title {
+            font-size: 3.2rem;
+        }
+
+        .factory-form__list {
+            margin-top: 4rem;
+        }
+
+        .factory-form__item {
+            padding: 2.4rem 0;
+        }
+
+        .factory-form__question h4 {
+            font-size: 1.8rem;
+        }
+
+    }
+
+</style>

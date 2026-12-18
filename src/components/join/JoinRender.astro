@@ -1,0 +1,180 @@
+---
+import Video from "../partners/Video.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+
+const items = [
+    { title: t.joinRender1Title, text: t.joinRender1Text },
+    { title: t.joinRender2Title, text: t.joinRender2Text },
+    { title: t.joinRender3Title, text: t.joinRender3Text },
+];
+---
+
+<section class="join-render">
+
+    <div class="container">
+
+        <div class="join-render__head">
+
+            <h2 class="join-render__title">
+                {t.joinRenderTitleStart}<br>{t.joinRenderTitleEnd}
+            </h2>
+
+            <p class="join-render__text">
+                {t.joinRenderText}
+            </p>
+
+        </div>
+
+        <div class="join-render__content">
+
+            <div class="join-render__video">
+                <Video
+                    src="/join/render-to-reality.mp4"
+                    poster="/join/render-to-reality-poster.webp"
+                    label={t.joinRenderTitleStart + " " + t.joinRenderTitleEnd}
+                />
+            </div>
+
+            <div class="join-render__list">
+
+                {items.map((item, index) => (
+                    <article class="join-render__item">
+
+                        <span class="join-render__number">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <div>
+
+                            <h3 class="join-render__item-title">
+                                {item.title}
+                            </h3>
+
+                            <p class="join-render__item-text">
+                                {item.text}
+                            </p>
+
+                        </div>
+
+                    </article>
+                ))}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    .join-render {
+        background-color: #111111;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #E3E3E3;
+    }
+
+    .join-render .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .join-render__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 2.4rem 4rem;
+        margin-bottom: 6rem;
+    }
+
+    .join-render__title {
+        flex: 1 1 36rem;
+        color: #fff;
+        font-size: clamp(4.2rem, 4.4vw, 5.2rem);
+    }
+
+    .join-render__text {
+        flex: 1 1 28rem;
+        color: #E3E3E3;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .join-render__content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 4rem;
+    }
+
+    .join-render__video {
+        flex: 0 0 36rem;
+        width: 36rem;
+        max-width: 100%;
+    }
+
+    .join-render__list {
+        flex: 1 1 32rem;
+        border-top: 0.05rem solid #E3E3E3;
+    }
+
+    .join-render__item {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        gap: 1.2rem;
+        padding: 2.4rem 0;
+        border-bottom: 0.05rem solid #E3E3E3;
+    }
+
+    .join-render__number {
+        padding-top: 0.4rem;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: -0.03em;
+        color: var(--color-accent);
+    }
+
+    .join-render__item-title {
+        margin-bottom: 0.8rem;
+        color: #fff;
+        font-size: 2.4rem;
+        font-weight: 300;
+    }
+
+    .join-render__item-text {
+        color: #E3E3E3;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+
+        .join-render {
+            padding: 6rem 0;
+        }
+
+        .join-render__title {
+            font-size: 3.2rem;
+        }
+
+        .join-render__head {
+            margin-bottom: 4rem;
+        }
+
+        .join-render__video {
+            flex-basis: 100%;
+            width: 100%;
+        }
+
+    }
+
+</style>

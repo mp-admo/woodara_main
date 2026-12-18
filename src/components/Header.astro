@@ -1,8 +1,9 @@
 ---
 import { languages, type Language } from "../i18n";
 
-const { lang = "en", t } = Astro.props as {
+const { lang = "en", t, hideLanguageSwitcher = false } = Astro.props as {
     lang: Language;
+    hideLanguageSwitcher?: boolean;
     t: (typeof import("../i18n").translations)["en"];
 };
 
@@ -20,38 +21,39 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
 
         <div class="header__menu">
 
-            <a href="#categories" class="header__menu-link">
+            <a href={`/${lang}/#categories`} class="header__menu-link">
                 {t.headerCategories}
+            </a>
+
+            <a href={`/${lang}/#projects`} class="header__menu-link">
+                {t.headerProjects}
+            </a>
+
+            <a href={`/${lang}/#process`} class="header__menu-link">
+                {t.headerProcess}
+            </a>
+
+            <a href={`/${lang}/#contact`} class="header__menu-link">
+                {t.headerContact}
             </a>
 
             <a href="/wood/" class="header__menu-link">
                 {t.headerWood}
             </a>
 
-            <a href="#projects" class="header__menu-link">
-                {t.headerProjects}
+            <a href="/en/join/" class="header__menu-link">
+                {t.headerJoin}
             </a>
 
-            <a href="#scope" class="header__menu-link">
-                {t.headerScope}
-            </a>
-
-            <a href="#process" class="header__menu-link">
-                {t.headerProcess}
-            </a>
-
-            <a href="#contact" class="header__menu-link">
-                {t.headerContact}
-            </a>
-
-            <a href="#" class="header__menu-link">
-                {t.headerAboutus}
+            <a href="/en/factory-partnership/" class="header__menu-link">
+                {t.headerFactory}
             </a>
 
         </div>
 
         <div class="header__actions">
 
+            {!hideLanguageSwitcher && (
             <div class="language-switcher">
 
                 <button
@@ -79,8 +81,9 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
                 </div>
 
             </div>
+            )}
 
-            <a href="#contact" class="header__button">
+            <a href={`/${lang}/#contact`} class="header__button">
                 {t.headerButton}
             </a>
 
@@ -100,37 +103,37 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
 
     <nav class="mobile-menu__nav">
 
-        <a href="#categories" class="mobile-menu__link">
+        <a href={`/${lang}/#categories`} class="mobile-menu__link">
             {t.headerCategories}
+        </a>
+
+        <a href={`/${lang}/#projects`} class="mobile-menu__link">
+            {t.headerProjects}
+        </a>
+
+        <a href={`/${lang}/#process`} class="mobile-menu__link">
+            {t.headerProcess}
+        </a>
+
+        <a href={`/${lang}/#contact`} class="mobile-menu__link">
+            {t.headerContact}
         </a>
 
         <a href="/wood/" class="mobile-menu__link">
             {t.headerWood}
         </a>
 
-        <a href="#projects" class="mobile-menu__link">
-            {t.headerProjects}
+        <a href="/en/join/" class="mobile-menu__link">
+            {t.headerJoin}
         </a>
 
-        <a href="#scope" class="mobile-menu__link">
-            {t.headerScope}
-        </a>
-
-        <a href="#process" class="mobile-menu__link">
-            {t.headerProcess}
-        </a>
-
-        <a href="#contact" class="mobile-menu__link">
-            {t.headerContact}
-        </a>
-
-        <a href="#" class="mobile-menu__link">
-            {t.headerAboutus}
+        <a href="/en/factory-partnership/" class="mobile-menu__link">
+            {t.headerFactory}
         </a>
 
     </nav>
 
-     <a href="#contact" class="mobile-menu__button">
+     <a href={`/${lang}/#contact`} class="mobile-menu__button">
         {t.headerButton}
     </a>
 
@@ -186,6 +189,7 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
         line-height: 1;
         transition: color 0.3s ease;
         font-weight: 400;
+        white-space: nowrap;
     }
 
     .header__menu-link:hover {
@@ -399,8 +403,8 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
         text-decoration: none;
     }
 
-    /* Seven menu links do not fit in one row on narrower screens */
-    @media (max-width: 1100px) {
+    /* Seven menu links (the Russian ones are the longest) do not fit in one row on narrower screens */
+    @media (max-width: 1200px) {
         .header__menu,
         .header__button {
             display: none;

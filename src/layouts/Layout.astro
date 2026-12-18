@@ -10,12 +10,14 @@ const {
     title = "Woodara",
     description,
     noindex = false,
+    englishOnly = false,
     lang = "en",
     t
 } = Astro.props as {
     title?: string;
     description?: string;
     noindex?: boolean;
+    englishOnly?: boolean; // page exists only in English: no language switcher, no hreflang
     lang: Language;
     t: (typeof import("../i18n").translations)["en"];
 };
@@ -39,10 +41,10 @@ const languageUrl = (code: Language) => new URL(`/${code}${pagePath}`, Astro.sit
 		{noindex && <meta name="robots" content="noindex, follow" />}
 
 		<link rel="canonical" href={languageUrl(lang)} />
-		{!noindex && languageCodes.map((code) => (
+		{!noindex && !englishOnly && languageCodes.map((code) => (
 			<link rel="alternate" hreflang={code} href={languageUrl(code)} />
 		))}
-		{!noindex && <link rel="alternate" hreflang="x-default" href={languageUrl("en")} />}
+		{!noindex && !englishOnly && <link rel="alternate" hreflang="x-default" href={languageUrl("en")} />}
 
 		<meta name="facebook-domain-verification" content="pbznpufv58q0mkbdw042q5geq1jp0w" />
 
@@ -87,7 +89,7 @@ const languageUrl = (code: Language) => new URL(`/${code}${pagePath}`, Astro.sit
 			/>
 		</noscript>
 		
-        <Header lang={lang} t={t} />
+        <Header lang={lang} t={t} hideLanguageSwitcher={englishOnly} />
 
         <main>
 

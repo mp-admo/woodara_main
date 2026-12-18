@@ -1,0 +1,58 @@
+---
+// Small section label with a number: "— 01 THE PROGRAM". Used on both partner pages.
+const { number, dark = false } = Astro.props as {
+    number: string;
+    dark?: boolean;
+};
+---
+
+<div class:list={["eyebrow", { "eyebrow--dark": dark }]}>
+    <span>{number}</span>
+    <slot />
+</div>
+
+<style>
+
+    .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 4rem;
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: #58585A;
+    }
+
+    .eyebrow::before {
+        content: "";
+        width: 2rem;
+        height: 0.1rem;
+        background-color: #888888;
+        flex-shrink: 0;
+    }
+
+    .eyebrow span {
+        color: var(--color-accent);
+    }
+
+    .eyebrow--dark {
+        color: #E3E3E3;
+    }
+
+    .eyebrow--dark::before {
+        background-color: #E3E3E3;
+    }
+
+    @media (max-width: 768px) {
+
+        .eyebrow {
+            margin-bottom: 3rem;
+            font-size: 1.3rem;
+        }
+
+    }
+
+</style>

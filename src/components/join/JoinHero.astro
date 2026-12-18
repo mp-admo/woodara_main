@@ -1,0 +1,124 @@
+---
+import Button from "../partners/Button.astro";
+
+import type { Language } from "../../i18n";
+
+const { t } = Astro.props as {
+    lang: Language;
+    t: (typeof import("../../i18n").translations)["en"];
+};
+---
+
+<section class="join-hero">
+
+    <div class="container join-hero__grid">
+
+        <div class="join-hero__main">
+
+            <span class="join-hero__eyebrow">
+                {t.joinEyebrow}
+            </span>
+
+            <h1 class="join-hero__title">
+                {t.joinTitle}
+            </h1>
+
+            <p class="join-hero__text">
+                {t.joinText}
+            </p>
+
+            <Button href="#apply">
+                {t.joinButton}
+            </Button>
+
+        </div>
+
+        <img
+            class="join-hero__image"
+            src="/join/hero.webp"
+            alt={t.joinHeroImageAlt}
+            width="1080"
+            height="818"
+        >
+
+    </div>
+
+</section>
+
+<style>
+
+    .join-hero {
+        background-color: #F4F3F0;
+        padding: 10rem 0;
+        border-bottom: 0.05rem solid #888888;
+    }
+
+    .join-hero .container {
+        width: 100%;
+        max-width: 140rem;
+        padding: 0 2rem;
+        margin: 0 auto;
+    }
+
+    .join-hero__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6.4rem;
+        align-items: center;
+    }
+
+    .join-hero__eyebrow {
+        display: block;
+        margin-bottom: 3rem;
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    .join-hero__title {
+        margin-bottom: 4rem;
+        color: #151516;
+        font-size: clamp(4.8rem, 4.4vw, 6.4rem);
+    }
+
+    .join-hero__text {
+        max-width: 52rem;
+        margin-bottom: 4rem;
+        color: #58585A;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .join-hero__image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+
+        .join-hero {
+            padding: 6rem 0;
+        }
+
+        .join-hero__grid {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .join-hero__title {
+            font-size: 3.6rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .join-hero__text {
+            margin-bottom: 3rem;
+        }
+
+    }
+
+</style>
