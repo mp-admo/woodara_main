@@ -1,5 +1,9 @@
 ---
-import { languageCodes } from "../i18n";
+import { languageCodes, translations } from "../i18n";
+import SocialMeta from "../components/SocialMeta.astro";
+
+const t = translations.en;
+const canonical = new URL("/en/", Astro.site).href;
 
 // The site lives under /en/, /id/ and /ru/. The root only forwards to the right one:
 // the first supported language of the browser, English otherwise.
@@ -10,8 +14,10 @@ import { languageCodes } from "../i18n";
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <title>Woodara</title>
-        <link rel="canonical" href="https://woodara.org/en/" />
+        <title>{t.homePageTitle}</title>
+        <meta name="description" content={t.homePageDescription} />
+        <link rel="canonical" href={canonical} />
+        <SocialMeta title={t.homePageTitle} description={t.homePageDescription} url={canonical} image="/OG/home.jpg" imageAlt={t.homeOgImageAlt} lang="en" />
         <meta http-equiv="refresh" content="0;url=/en/" />
 
         <script is:inline define:vars={{ supported: languageCodes }}>

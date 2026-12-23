@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { languageCodes } from "../i18n";
 
 // Pages that exist in every language. request-received is left out on purpose (noindex).
-const pages = ["/", "/privacy-policy/"];
+const pages = ["/", "/privacy-policy/", "/join/", "/factory-partnership/"];
 
 const url = (path: string) => new URL(path, "https://woodara.org").href;
 

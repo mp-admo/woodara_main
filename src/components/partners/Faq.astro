@@ -29,7 +29,7 @@ const { number, eyebrow, title, items } = Astro.props as {
                 <details class="partner-faq__item">
 
                     <summary class="partner-faq__question">
-                        <h4>{item.question}</h4>
+                        <h3>{item.question}</h3>
                         <span class="partner-faq__icon"></span>
                     </summary>
 
@@ -95,7 +95,7 @@ const { number, eyebrow, title, items } = Astro.props as {
         display: none;
     }
 
-    .partner-faq__question h4 {
+    .partner-faq__question h3 {
         color: #151516;
         font-family: var(--font-heading);
         font-size: 2.2rem;
@@ -147,7 +147,7 @@ const { number, eyebrow, title, items } = Astro.props as {
             padding: 2.4rem 0;
         }
 
-        .partner-faq__question h4 {
+        .partner-faq__question h3 {
             font-size: 1.8rem;
         }
 

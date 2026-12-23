@@ -41,11 +41,11 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
                 {t.headerWood}
             </a>
 
-            <a href="/en/join/" class="header__menu-link">
+            <a href={`/${lang}/join/`} class="header__menu-link">
                 {t.headerJoin}
             </a>
 
-            <a href="/en/factory-partnership/" class="header__menu-link">
+            <a href={`/${lang}/factory-partnership/`} class="header__menu-link">
                 {t.headerFactory}
             </a>
 
@@ -123,11 +123,11 @@ const pagePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") 
             {t.headerWood}
         </a>
 
-        <a href="/en/join/" class="mobile-menu__link">
+        <a href={`/${lang}/join/`} class="mobile-menu__link">
             {t.headerJoin}
         </a>
 
-        <a href="/en/factory-partnership/" class="mobile-menu__link">
+        <a href={`/${lang}/factory-partnership/`} class="mobile-menu__link">
             {t.headerFactory}
         </a>
 

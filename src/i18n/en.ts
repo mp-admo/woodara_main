@@ -361,11 +361,16 @@ export default {
     // Search engines: title and description of the home page
     homePageTitle: "Woodara | Furniture & Interior Procurement in Bali",
     homePageDescription: "Woodara handles sourcing, tendering, quality control and logistics for developers and hospitality teams in Bali. Factory pricing from 450+ verified factories.",
+    homeOgImageAlt: "Wooden dining furniture in an open villa interior at Jungle Flower Villas",
 
-    // Partner pages: menu links (the pages themselves are English only for now)
+    // Partner pages: menu links and search metadata
     headerJoin: "Designers & Contractors",
     headerFactory: "Factories",
     bookShowroomButton: "Book Showroom Appointment",
+    joinPageTitle: "Furniture for Designers & Contractors in Bali | Woodara",
+    joinPageDescription: "Join the Woodara Network for architects, interior designers and contractors in Bali and Indonesia. Complete furniture packages, quality control and project rewards.",
+    factoryPageTitle: "Furniture Manufacturer Partnership Program | Woodara",
+    factoryPageDescription: "Join Woodara’s factory partnership program for furniture manufacturers and workshops. Learn how we assess production partners and match them with interior projects.",
 
     // Join Woodara Network
     joinEyebrow: "Join Woodara Network",
@@ -437,11 +442,11 @@ export default {
     joinFaqQuestion2: "Do you only supply single items?",
     joinFaqAnswer2: "We focus on complete project furniture packages.",
     joinFaqQuestion3: "How does the reward program work?",
-    joinFaqAnswer3: "[Reward terms to be confirmed by Woodara]",
+    joinFaqAnswer3: "Reward program terms are to be confirmed by Woodara.",
 
     // Factory Partnership Program
     factoryEyebrow: "Factory Partnership Program",
-    factoryTitle: "Your Craftsmanship Deserves the Right Projects.",
+    factoryTitle: "Your Factory’s Craftsmanship Deserves the Right Projects.",
     factoryText1: "Join the Woodara Factory Partnership Program and get considered for interior projects that fit what your factory does best.",
     factoryText2Start: "Woodara partners with furniture manufacturers, workshops and specialized production facilities to deliver interior projects across",
     factoryText2Accent: "Built-in Furniture, Loose Furniture and Home Decor",

@@ -8,10 +8,13 @@ import JoinShowroom from "../../components/join/JoinShowroom.astro";
 import JoinApply from "../../components/join/JoinApply.astro";
 import PartnerFaq from "../../components/partners/Faq.astro";
 
-import { translations } from "../../i18n";
+import { translations, languageCodes, type Language } from "../../i18n";
 
-// English only for now: no /id/ and /ru/ versions of this page yet
-const lang = "en";
+export function getStaticPaths() {
+    return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
 const t = translations[lang];
 
 const whyItems = [
@@ -28,7 +31,7 @@ const faqItems = [
 ];
 ---
 
-<Layout title="Join Woodara Network | Woodara" englishOnly lang={lang} t={t}>
+<Layout title={t.joinPageTitle} description={t.joinPageDescription} ogImage="/OG/join.jpg" ogImageAlt={t.joinHeroImageAlt} lang={lang} t={t}>
 
     <JoinHero lang={lang} t={t} />
 

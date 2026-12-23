@@ -12,10 +12,13 @@ import PartnerFaq from "../../components/partners/Faq.astro";
 import FactoryRegister from "../../components/factory/FactoryRegister.astro";
 import FactoryForm from "../../components/factory/FactoryForm.astro";
 
-import { translations } from "../../i18n";
+import { translations, languageCodes, type Language } from "../../i18n";
 
-// English only for now: no /id/ and /ru/ versions of this page yet
-const lang = "en";
+export function getStaticPaths() {
+    return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
 const t = translations[lang];
 
 const whyItems = [
@@ -33,7 +36,7 @@ const faqItems = [
 ];
 ---
 
-<Layout title="Factory Partnership Program | Woodara" englishOnly lang={lang} t={t}>
+<Layout title={t.factoryPageTitle} description={t.factoryPageDescription} ogImage="/OG/factory-partnership.jpg" ogImageAlt={t.factoryVideosPhotoAlt} lang={lang} t={t}>
 
     <FactoryHero lang={lang} t={t} />
 
