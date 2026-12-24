@@ -55,6 +55,8 @@ const languageUrl = (code: Language) => new URL(`/${code}${pagePath}`, Astro.sit
 			<SocialMeta title={title} description={description} url={languageUrl(lang)} image={ogImage} imageAlt={ogImageAlt} lang={lang} englishOnly={englishOnly} />
 		)}
 
+		<slot name="head" />
+
 		<meta name="facebook-domain-verification" content="pbznpufv58q0mkbdw042q5geq1jp0w" />
 
 		

@@ -362,6 +362,7 @@ export default {
     homePageTitle: "Woodara | Furniture & Interior Procurement in Bali",
     homePageDescription: "Woodara handles sourcing, tendering, quality control and logistics for developers and hospitality teams in Bali. Factory pricing from 450+ verified factories.",
     homeOgImageAlt: "Wooden dining furniture in an open villa interior at Jungle Flower Villas",
+    procurementServiceName: "Furniture procurement and interior fit-out in Bali",
 
     // Partner pages: menu links and search metadata
     headerJoin: "Designers & Contractors",

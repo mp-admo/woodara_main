@@ -369,6 +369,7 @@ export default {
     homePageTitle: "Woodara | Pengadaan Furnitur & Interior di Bali",
     homePageDescription: "Woodara menangani pengadaan, tender, kontrol kualitas, dan logistik untuk developer dan hospitality di Bali. Harga pabrik dari 450+ pabrik terverifikasi.",
     homeOgImageAlt: "Furnitur kayu di ruang makan terbuka Jungle Flower Villas",
+    procurementServiceName: "Pengadaan furnitur dan fit-out interior di Bali",
 
     // Halaman kemitraan
     bookShowroomButton: "Jadwalkan Kunjungan ke Showroom",

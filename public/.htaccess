@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Preserve the requested path and query when moving www to the canonical host.
+RewriteCond %{HTTP_HOST} ^www\.woodara\.org(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://woodara.org%{REQUEST_URI} [R=301,L,NE]

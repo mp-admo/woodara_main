@@ -1,10 +1,13 @@
 ---
 import type { Language } from "../i18n";
+import { company } from "../data/company";
 
 const { lang = "en", t } = Astro.props as {
     lang: Language;
     t: (typeof import("../i18n").translations)["en"];
 };
+const { address, primaryPhone, secondaryPhone } = company;
+const home = `/${lang}/`;
 ---
 
 <footer class="footer">
@@ -20,8 +23,8 @@ const { lang = "en", t } = Astro.props as {
                 </a>
 
                 <div class="footer__address">
-                    <p>PT Woodara Projects Supplier <br> Jalan Mertanadi No. 31, Lingkungan Taman Merthanadi, </p>
-                    <p>Desa/Kelurahan <br> Kerobokan Kelod, Kec. Kuta Utara, Kab. Badung, Provinsi Bali, 80363 </p>
+                    <p>{company.legalName} <br> {address.street}, </p>
+                    <p>Desa/Kelurahan <br> {address.village}, Kec. {address.district}, Kab. {address.locality}, Provinsi {address.region}, {address.postalCode} </p>
                 </div>
 
             </div>
@@ -31,23 +34,23 @@ const { lang = "en", t } = Astro.props as {
 
                 <div class="footer__links">
 
-                    <a href="#categories">
+                    <a href={`${home}#categories`}>
                         {t.headerCategories}
                     </a>
 
-                    <a href="#projects">
+                    <a href={`${home}#projects`}>
                         {t.headerProjects}
                     </a>
 
-                    <a href="#scope">
+                    <a href={`${home}#scope`}>
                         {t.headerScope}
                     </a>
 
-                    <a href="#process">
+                    <a href={`${home}#process`}>
                         {t.headerProcess}
                     </a>
 
-                    <a href="#contact">
+                    <a href={`${home}#contact`}>
                         {t.headerContact}
                     </a>
 
@@ -59,23 +62,23 @@ const { lang = "en", t } = Astro.props as {
 
                 <div class="footer__contacts">
 
-                    <a href="tel:+6282145208372" class="footer__phone">
-                        +62 821 4520 8372
+                    <a href={`tel:${primaryPhone.number}`} class="footer__phone">
+                        {primaryPhone.label}
                     </a>
 
-                    <a href="tel:+6282145208372" class="footer__phone">
-                        +62 851 9028 2209
+                    <a href={`tel:${secondaryPhone.number}`} class="footer__phone">
+                        {secondaryPhone.label}
                     </a>
 
-                    <a href="mailto:woodara.shop@gmail.com">
-                        woodara.shop@gmail.com
+                    <a href={`mailto:${company.email}`}>
+                        {company.email}
                     </a>
 
-                    <a href="https://www.instagram.com/woodara.shop/" target="_blank" rel="noopener noreferrer">
+                    <a href={company.instagram} target="_blank" rel="noopener noreferrer">
                         Instagram
                     </a>
 
-                    <a href="https://wa.me/6282145208372" target="_blank" rel="noopener noreferrer">
+                    <a href={`https://wa.me/${primaryPhone.number.slice(1)}`} target="_blank" rel="noopener noreferrer">
                         WhatsApp
                     </a>
 

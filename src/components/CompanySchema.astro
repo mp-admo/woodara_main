@@ -1,0 +1,76 @@
+---
+import { company } from "../data/company";
+import { languageCodes, translations, type Language } from "../i18n";
+
+const { lang } = Astro.props as { lang?: Language };
+const site = new URL("/", Astro.site);
+const organizationId = new URL("/#organization", site).href;
+const websiteId = new URL("/#website", site).href;
+const serviceId = new URL("/#furniture-procurement", site).href;
+
+const website = {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: site.href,
+    name: company.name,
+    inLanguage: languageCodes,
+    publisher: { "@id": organizationId },
+};
+
+const { address } = company;
+const organization = {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: company.name,
+    legalName: company.legalName,
+    url: site.href,
+    logo: {
+        "@type": "ImageObject",
+        url: new URL("/favicon/apple-touch-icon.png", site).href,
+        width: 180,
+        height: 180,
+    },
+    telephone: company.primaryPhone.number,
+    email: company.email,
+    address: {
+        "@type": "PostalAddress",
+        streetAddress: `${address.street}, ${address.village}, ${address.district}`,
+        addressLocality: address.locality,
+        addressRegion: address.region,
+        postalCode: address.postalCode,
+        addressCountry: address.country,
+    },
+    sameAs: [company.instagram],
+};
+
+const graph: object[] = [website, organization];
+
+if (lang) {
+    const t = translations[lang];
+    const pageUrl = new URL(`/${lang}/`, site);
+
+    graph.push({
+        "@type": "WebPage",
+        "@id": new URL("#webpage", pageUrl).href,
+        url: pageUrl.href,
+        name: t.homePageTitle,
+        description: t.homePageDescription,
+        inLanguage: lang,
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": serviceId },
+    }, {
+        "@type": "Service",
+        "@id": serviceId,
+        url: new URL("#scope", pageUrl).href,
+        name: t.procurementServiceName,
+        description: t.homePageDescription,
+        provider: { "@id": organizationId },
+        areaServed: { "@type": "AdministrativeArea", name: address.region },
+    });
+}
+
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+    .replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" is:inline set:html={json}></script>
