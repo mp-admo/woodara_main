@@ -1,6 +1,7 @@
 ---
 import Eyebrow from "../partners/Eyebrow.astro";
 import Button from "../partners/Button.astro";
+import ResponsivePhoto from "../ResponsivePhoto.astro";
 
 import type { Language } from "../../i18n";
 
@@ -40,14 +41,14 @@ const bookingUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&
             {photos.map((photo, index) => (
                 <figure class="join-showroom__item">
 
-                    <img
+                    <ResponsivePhoto
                         src={`/join/${photo.file}.webp`}
                         alt={photo.caption}
                         style={`object-position: ${photo.position}`}
-                        width="640"
+                        width={640}
                         height="1138"
-                        loading="lazy"
-                    >
+                        sizes="auto, (max-width: 768px) calc((100vw - 54px) / 2), (max-width: 1024px) calc((100vw - 68px) / 3), (max-width: 1400px) calc((100vw - 96px) / 5), 261px"
+                    />
 
                     <figcaption>
                         <span>{String(index + 1).padStart(2, "0")}</span>

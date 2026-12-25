@@ -1,4 +1,5 @@
 ---
+import ProjectPreview from "./ProjectPreview.astro";
 import type { Language } from "../i18n";
 
 const { lang = "en", t } = Astro.props as {
@@ -43,17 +44,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/xo_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/xo_video_project.mp4"
+                            data-src="/projects/xo_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -87,17 +87,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/babakan_villa_1_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/babakan_villa_1_video_project.mp4"
+                            data-src="/projects/babakan_villa_1_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -131,17 +130,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/babakan_villa_2_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/babakan_villa_2_video_project.mp4"
+                            data-src="/projects/babakan_villa_2_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -175,17 +173,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/babakan_villa_3_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/babakan_villa_3_video_project.mp4"
+                            data-src="/projects/babakan_villa_3_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -219,17 +216,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/lyvin_melasti_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/lyvin_melasti_video_project.mp4"
+                            data-src="/projects/lyvin_melasti_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -263,17 +259,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/silk_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/silk_video_project.mp4"
+                            data-src="/projects/silk_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -307,17 +302,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/emy_apartments_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/emy_apartments_video_project.mp4"
+                            data-src="/projects/emy_apartments_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -351,17 +345,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/emy_villa_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/emy_villa_video_project.mp4"
+                            data-src="/projects/emy_villa_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -395,17 +388,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/pims_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/pims_video_project.mp4"
+                            data-src="/projects/pims_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -439,17 +431,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/loyo_melasti_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/loyo_melasti_video_project.mp4"
+                            data-src="/projects/loyo_melasti_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -483,17 +474,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/mediterian_villa_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/mediterian_villa_video_project.mp4"
+                            data-src="/projects/mediterian_villa_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -527,17 +517,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/pgd_apartments_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/pgd_apartments_video_project.mp4"
+                            data-src="/projects/pgd_apartments_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -571,17 +560,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/savory_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/savory_video_project.mp4"
+                            data-src="/projects/savory_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -615,17 +603,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/loyo_bondar_villas_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/loyo_bondar_villas_video_project.mp4"
+                            data-src="/projects/loyo_bondar_villas_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -659,17 +646,16 @@ const { lang = "en", t } = Astro.props as {
 
                     <div class="projects__video">
 
-                        <img
+                        <ProjectPreview
                             src="/projects/jungle_flower_villas_image_projects.webp"
-                            alt=""
                             class="projects__video-preview"
-                        >
+                        />
 
                         <video
-                            src="/projects/jungle_flower_villas_video_project.mp4"
+                            data-src="/projects/jungle_flower_villas_video_project.mp4"
                             muted
                             playsinline
-                            preload="metadata"
+                            preload="none"
                         ></video>
 
                     </div>
@@ -808,6 +794,7 @@ const { lang = "en", t } = Astro.props as {
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 16 / 9;
     }
 
     .projects__video-preview {
@@ -1122,12 +1109,17 @@ if (projectsButton && projects.length) {
         video: HTMLVideoElement,
         preview: HTMLImageElement | null
     ) => {
+        const source = video.dataset.src;
 
-        if (preview) {
-            preview.style.opacity = '0';
+        if (!video.hasAttribute('src') && source) {
+            video.src = source;
         }
 
-        video.play().catch(() => {});
+        video.play().then(() => {
+            if (preview && !video.paused) {
+                preview.style.opacity = '0';
+            }
+        }).catch(() => {});
 
     };
 

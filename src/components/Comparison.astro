@@ -1,4 +1,5 @@
 ---
+import DesktopDecoration from "./decorations/DesktopDecoration.astro";
 import type { Language } from "../i18n";
 
 const { lang = "en", t } = Astro.props as {
@@ -11,11 +12,9 @@ const { lang = "en", t } = Astro.props as {
 
     <div class="container">
 
-        <img
+        <DesktopDecoration
             class="comparison__chandelier"
             src="/decorative/decoration_chandelier.webp"
-            alt=""
-            draggable="false"
         />
 
         <div class="comparison__eyebrow">

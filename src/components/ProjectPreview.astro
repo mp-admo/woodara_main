@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ResponsivePhoto from "./ResponsivePhoto.astro";
+
+type Props = Pick<HTMLAttributes<"img">, "class"> & { src: string };
+
+const { src, ...attributes } = Astro.props;
+// Match the single mobile column and the three desktop columns in Projects.astro.
+const sizes = "auto, (max-width: 768px) calc(100vw - 40px), (max-width: 1400px) calc((100vw - 110px) / 3), 430px";
+---
+
+<ResponsivePhoto {...attributes} src={src} width={2000} sizes={sizes} alt="" decoding="async" />

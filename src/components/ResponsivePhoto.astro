@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import imageWidths from "../data/responsive-image-widths.json";
+
+type Props = Omit<HTMLAttributes<"img">, "src" | "srcset" | "width"> & {
+    src: string;
+    width: number;
+};
+
+const { src, width, sizes, loading = "lazy", ...attributes } = Astro.props;
+const widths = imageWidths[src as keyof typeof imageWidths];
+const variantPath = src.replace(/\/([^/]+)\.webp$/, "/previews/$1");
+const srcset = widths && [
+    ...widths.map((variantWidth) => `${variantPath}-${variantWidth}.webp ${variantWidth}w`),
+    `${src} ${width}w`,
+].join(", ");
+---
+
+<img {...attributes} src={src} width={width} srcset={srcset} sizes={srcset ? sizes : undefined} loading={loading}>

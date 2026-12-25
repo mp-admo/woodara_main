@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"img">, "src" | "srcset" | "alt" | "draggable"> & {
+    src: string;
+    hiddenThrough?: number;
+};
+
+const { src, hiddenThrough = 1024, ...attributes } = Astro.props;
+const placeholder = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+---
+
+<picture style="display: contents">
+    <source media={`(width > ${hiddenThrough}px)`} srcset={src} />
+    <img {...attributes} src={placeholder} alt="" draggable="false" />
+</picture>

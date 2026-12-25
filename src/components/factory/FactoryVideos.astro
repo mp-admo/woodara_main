@@ -1,4 +1,5 @@
 ---
+import ResponsivePhoto from "../ResponsivePhoto.astro";
 import Eyebrow from "../partners/Eyebrow.astro";
 import Video from "../partners/Video.astro";
 
@@ -26,14 +27,14 @@ const videos = [
             {t.factoryVideosTitle}
         </h2>
 
-        <img
+        <ResponsivePhoto
             class="factory-videos__photo"
             src="/factory/partner-workshop.webp"
             alt={t.factoryVideosPhotoAlt}
-            width="1600"
+            width={1600}
             height="1066"
-            loading="lazy"
-        >
+            sizes="auto, (max-width: 1400px) calc(100vw - 40px), 1360px"
+        />
 
         <div class="factory-videos__grid">
 
